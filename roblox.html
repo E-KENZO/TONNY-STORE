@@ -78,7 +78,7 @@ const PACKAGES=[
 ];
 const TELEGRAM_LINK="https://t.me/rbeab_serj";
 // បន្ទាប់ពី Deploy Cloudflare Worker សូមដាក់ URL /lookup របស់ Worker នៅទីនេះ។
-const ROBLOX_API_PROXY="https://jn-roblox-lookup.azhary01966.workers.dev/lookup";
+const ROBLOX_API_PROXY="https://tonny-store.azhary01966.workers.dev/lookup";
 let selected=null;let verifiedRobloxUser=null;
 const wrap=document.getElementById("packages");
 PACKAGES.forEach(p=>{const card=document.createElement("button");card.type="button";card.className="pack";card.innerHTML=`<div class="pack-icon"><img src="robux-coin-icon.png" alt=""></div><div class="pack-info"><h3>${p.robux}</h3><div class="amount">${p.price}</div><div class="check">✓ បានជ្រើសរើស</div></div>`;card.addEventListener("click",()=>{selected=p;document.querySelectorAll(".pack").forEach(x=>x.classList.remove("selected"));card.classList.add("selected");document.getElementById("chosen").textContent=p.robux;document.getElementById("total").textContent=p.price;document.getElementById("showQRBtn").disabled=!(verifiedRobloxUser&&verifiedRobloxUser.name.toLowerCase()===document.getElementById("username").value.trim().toLowerCase());});wrap.appendChild(card)});
